@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Roman Urdu Cyber Abuse Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+    <div class="container">
+        <h1>Roman Urdu Cyber Abuse Detection</h1>
+        <p>Enter a Roman Urdu comment to classify it as Abusive (A) or Non-Abusive (NA).</p>
+
+        {% if error %}
+        <div class="message error">{{ error }}</div>
+        {% endif %}
+
+        {% if prediction %}
+        <div class="message success">
+            Prediction: <strong>{{ prediction }}</strong>
+            {% if confidence %}
+            <br />Confidence: {{ '{:.2f}%'.format(confidence * 100) }}
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+            <textarea name="comment" rows="5" placeholder="Roman Urdu comment...">{{ comment }}</textarea>
+            <button type="submit">Classify Comment</button>
+        </form>
+
+        <footer>
+            <small>Train models via <code>python -m src.pipeline</code> before using the app.</small>
+        </footer>
+    </div>
+</body>
+</html>
+
